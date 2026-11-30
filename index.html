@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Player for Mac</title>
+<meta name="description" content="A personal Mac music player for local files and Apple Music, with key-based DJ sets and beat-matched blends.">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg:#141519; --card:#1d1f27; --line:#2c2e38; --text:#ececf1; --dim:#a3a5b3; --accent:#f0a44b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:64px 24px 48px; }
+  header { display:flex; align-items:center; gap:22px; margin-bottom:36px; }
+  header img { width:96px; height:96px; border-radius:22px; box-shadow:0 10px 30px rgba(0,0,0,.45); }
+  h1 { margin:0; font-size:34px; letter-spacing:-.5px; }
+  header p { margin:4px 0 0; color:var(--dim); }
+  h2 { font-size:19px; margin:36px 0 12px; }
+  ul { padding:0; margin:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; }
+  li { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  li b { display:block; color:var(--accent); font-size:14px; margin-bottom:2px; }
+  li span { color:var(--dim); font-size:14px; }
+  p { color:var(--dim); }
+  a { color:var(--accent); }
+  .credit { margin-top:40px; padding:18px 20px; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--text); }
+  footer { margin-top:40px; color:#6c6e7c; font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="Music Player app icon">
+    <div>
+      <h1>Music Player</h1>
+      <p>A personal music player for macOS: local files and Apple Music in one place, with DJ features.</p>
+    </div>
+  </header>
+
+  <h2>What it does</h2>
+  <ul>
+    <li><b>Key &amp; tempo</b><span>Analyses your own files for musical key (Camelot) and BPM.</span></li>
+    <li><b>DJ sets</b><span>Orders a playlist so each song flows into the next by key, tempo and energy.</span></li>
+    <li><b>DJ Mix</b><span>Beat-matched, bar-aligned blends between your own files, with bass swap and filter sweep.</span></li>
+    <li><b>Auto DJ</b><span>Picks the next song from the playlist you are playing.</span></li>
+    <li><b>Effects</b><span>10-band equaliser, filter, echo and reverb.</span></li>
+    <li><b>Apple Music</b><span>Plays your Apple Music library and playlists, ordered by key and tempo.</span></li>
+  </ul>
+
+  <h2>Key and tempo for Apple Music songs</h2>
+  <p>Apple Music songs can't be analysed on the device, so their key and tempo are looked up online, one song at a time, and cached.</p>
+
+  <div class="credit">
+    Key &amp; tempo data provided by <a href="https://getsongbpm.com">GetSongBPM</a>.
+  </div>
+
+  <footer>A personal, non-commercial project. Not affiliated with Apple.</footer>
+</main>
+</body>
+</html>
