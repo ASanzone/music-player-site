@@ -47,10 +47,10 @@
   </ul>
 
   <h2>Key and tempo for Apple Music songs</h2>
-  <p>Apple Music songs can't be analysed on the device, so their key and tempo are looked up online, one song at a time, and cached.</p>
+  <p>Apple Music songs are protected, so the app can't read their audio. Instead it finds each song's official 30-second preview through Apple's iTunes Search, works out the key, tempo and energy from that clip on the Mac, and checks the tempo against Deezer's figure for the whole song. Each song is looked up once and the result is cached; the clips are not kept.</p>
 
   <div class="credit">
-    Key &amp; tempo data provided by <a href="https://getsongbpm.com">GetSongBPM</a>.
+    Previews from Apple's <a href="https://performance-partners.apple.com/search-api">iTunes Search API</a> · tempo cross-check from <a href="https://developers.deezer.com/api">Deezer</a>.
   </div>
 
   <footer>A personal, non-commercial project. Not affiliated with Apple.</footer>
