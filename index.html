@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Segue · music player for Mac</title>
-<meta name="description" content="Segue: a personal Mac music player for local files, Apple Music and YouTube Music, with key-based DJ sets and beat-matched blends.">
+<meta name="description" content="Segue: a personal Mac music player for local files, Apple Music and YouTube Music, with key-based DJ sets, beat-matched blends, vocal swap, headphone preview and MIDI controllers.">
 <link rel="icon" href="icon.png">
 <style>
   :root { --bg:#141519; --card:#1d1f27; --line:#2c2e38; --text:#ececf1; --dim:#a3a5b3; --accent:#f0a44b; }
@@ -15,6 +15,8 @@
   header img { width:96px; height:96px; border-radius:22px; box-shadow:0 10px 30px rgba(0,0,0,.45); }
   h1 { margin:0; font-size:34px; letter-spacing:-.5px; }
   header p { margin:4px 0 0; color:var(--dim); }
+  .ver { display:inline-block; margin-top:8px; font-size:13px; color:var(--accent); border:1px solid #4a3a20; border-radius:20px; padding:2px 10px; }
+  ul.new li { border-color:#4a3a20; }
   h2 { font-size:19px; margin:36px 0 12px; }
   ul { padding:0; margin:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; }
   li { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
@@ -33,14 +35,24 @@
     <div>
       <h1>Segue</h1>
       <p>A personal music player for macOS: local files, Apple Music and YouTube Music in one place, with DJ features.</p>
+      <span class="ver">Version 1.1 · December 2026</span>
     </div>
   </header>
+
+  <h2>New in 1.1</h2>
+  <ul class="new">
+    <li><b>Blends on phrases</b><span>Finds each song's 8-bar phrases and its outro, and starts the blend where a DJ would: on a new phrase, at the outro when it's close.</span></li>
+    <li><b>Waveform</b><span>A colour waveform (bass, mids, highs) in the player bar, marking section changes, the outro, where the beat comes in and where the blend starts.</span></li>
+    <li><b>Vocal swap</b><span>Makes a version of each song without vocals on the Mac, so in a blend the outgoing singer fades out before the next one comes in.</span></li>
+    <li><b>Headphone preview</b><span>Listen to the next song on headphones (or outputs 3/4 of a DJ controller) while the room hears the current one. The room output stays put when headphones connect.</span></li>
+    <li><b>MIDI controllers</b><span>Any controller: click Learn and move a knob or press a pad. Play, skip, blend now, effects, EQ, volume and preview.</span></li>
+  </ul>
 
   <h2>What it does</h2>
   <ul>
     <li><b>Key &amp; tempo</b><span>Analyses your own files for musical key (Camelot) and BPM.</span></li>
     <li><b>DJ sets</b><span>Orders a playlist so each song flows into the next by key, tempo and energy.</span></li>
-    <li><b>DJ Mix</b><span>Beat-matched, bar-aligned blends between your own files, with bass swap and filter sweep.</span></li>
+    <li><b>DJ Mix</b><span>Beat-matched blends between your own files, started on a phrase, with bass swap, filter sweep and vocal swap.</span></li>
     <li><b>Auto DJ</b><span>Picks the next song from the playlist you are playing.</span></li>
     <li><b>Effects</b><span>10-band equaliser, filter, echo and reverb.</span></li>
     <li><b>Apple Music</b><span>Plays your Apple Music library and playlists, ordered by key and tempo.</span></li>
@@ -50,8 +62,11 @@
   <h2>Key and tempo for Apple Music songs</h2>
   <p>Apple Music songs are protected, so the app can't read their audio. Instead it finds each song's official 30-second preview through Apple's iTunes Search, works out the key, tempo and energy from that clip on the Mac, and checks the tempo against Deezer's figure for the whole song. Each song is looked up once and the result is cached; the clips are not kept.</p>
 
+  <h2>Vocal separation</h2>
+  <p>Vocal swap uses <a href="https://github.com/facebookresearch/demucs">Demucs</a>, an open-source model that splits a song into vocals and music. It runs on the Mac itself, once per song, ahead of time; nothing is uploaded. It works on your own files only, as Apple Music and YouTube audio is protected.</p>
+
   <div class="credit">
-    Previews from Apple's <a href="https://performance-partners.apple.com/search-api">iTunes Search API</a> · tempo cross-check from <a href="https://developers.deezer.com/api">Deezer</a>.
+    Previews from Apple's <a href="https://performance-partners.apple.com/search-api">iTunes Search API</a> · tempo cross-check from <a href="https://developers.deezer.com/api">Deezer</a> · vocal separation by <a href="https://github.com/facebookresearch/demucs">Demucs</a> (Meta AI, MIT licence).
   </div>
 
   <footer>A personal, non-commercial project. Not affiliated with Apple.</footer>
